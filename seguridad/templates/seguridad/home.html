@@ -1,0 +1,15 @@
+{% extends 'seguridad/base.html' %}
+{% block title %}Inicio{% endblock %}
+{% block content %}
+<div class="text-center">
+  <h1 class="mb-4">Bienvenido al Sistema de Seguridad</h1>
+  {% if user.is_authenticated %}
+    <p>Hola, {{ user.username }} 👋</p>
+    <a href="{% url 'listar_empleados' %}" class="btn btn-success">Ir a Nómina</a>
+    <a href="{% url 'logout' %}" class="btn btn-danger">Cerrar sesión</a>
+  {% else %}
+    <a href="{% url 'login' %}" class="btn btn-primary">Iniciar Sesión</a>
+    <a href="{% url 'registro' %}" class="btn btn-outline-secondary">Registrarse</a>
+  {% endif %}
+</div>
+{% endblock %}

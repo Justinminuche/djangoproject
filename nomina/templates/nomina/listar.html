@@ -1,0 +1,4 @@
+<!DOCTYPE html> <html> <head> <title>Lista de Empleados</title>
+ </head> <body> <h1>Lista de Empleados</h1> <a href="{% url 'crear_empleado' %}">➕ Nuevo Empleado<
+    /a> <table border="1" cellpadding="5" cellspacing="0"> <tr> <th>Nombre</th> <th>Cargo</th> <th>Salario</th> <th>Fecha de Contratación<
+        /th> <th>Acciones</th> </tr> {% for e in empleados %} <tr> <td>{{ e.nombre }}</td> <td>{{ e.cargo }}</td> <td>{{ e.salario }}</td> <td>{{ e.fecha_contratacion }}</td> <td> <a href="{% url 'editar_empleado' e.id %}">Editar</a> | <a href="{% url 'eliminar_empleado' e.id %}">Eliminar</a> </td> </tr> {% empty %} <tr> <td colspan="5">No hay empleados registrados.</td> </tr> {% endfor %} </table> <br> <a href="{% url 'home' %}">⬅ Volver al inicio</a> </body> </html>
